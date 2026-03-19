@@ -1,0 +1,146 @@
+# ------------------------------
+# 通用 Visual Studio / C# 忽略项
+# ------------------------------
+## 构建输出
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]ny[Cc]pu/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+## 项目文件用户特定内容
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio 缓存/临时文件
+.vs/
+.vscode/extensions.json.user
+.vscode/settings.json.user
+*.cache
+*.db
+*.VC.db
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.opendb
+*.VC.VC.opendb
+ipch/
+[Ss]tat[Ii]nfo/
+*.scc
+*.tlb
+*.tlh
+*.bak
+*.cache
+*.ilk
+*.log
+*.lib
+*.sbr
+*.pidb
+*.pgc
+*.pgd
+*.rsp
+*.ssp
+*.vspscc
+*.vssscc
+.builds
+*.pidb.old
+*.log
+*.tlog
+*.mdmp
+
+# ------------------------------
+# WPF 特定忽略项
+# ------------------------------
+## WPF 设计器临时文件
+*.tmp
+*.g.cs
+*.g.i.cs
+Generated_Code/
+
+## 资源文件生成的内容
+*.baml
+*.manifests
+
+# ------------------------------
+# VS Code 特定忽略项
+# ------------------------------
+## VS Code 配置（仅忽略用户特定配置，保留项目共享配置）
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/*.code-snippets
+
+## VS Code 插件缓存
+.vscode-test/
+
+# ------------------------------
+# 操作系统通用忽略项
+# ------------------------------
+## Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+$RECYCLE.BIN/
+Desktop.ini
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+## macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+## Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ------------------------------
+# 其他通用忽略项
+# ------------------------------
+## 包/依赖
+packages/
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+NuGetPackages/
+*.xml
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## 测试结果
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+## 代码覆盖率
+*.coverage
+*.coveragexml

@@ -1,0 +1,161 @@
+<Window x:Class="SMonitor.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SMonitor"
+        xmlns:converters="clr-namespace:SMonitor.Converters"
+        mc:Ignorable="d"
+        Title="股票监控"
+        Height="{Binding WindowHeight, Mode=TwoWay}"
+        Width="{Binding WindowWidth, Mode=TwoWay}"
+        Left="{Binding WindowLeft, Mode=TwoWay}"
+        Top="{Binding WindowTop, Mode=TwoWay}"
+        Topmost="True"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="True"
+        MinWidth="100"
+        MinHeight="60"
+        MouseMove="Window_MouseMove"
+        MouseLeftButtonUp="Window_MouseLeftButtonUp">
+
+    <Window.Resources>
+        <!-- 窗口宽度到字体大小的转换器 -->
+        <converters:WidthToFontSizeConverter x:Key="WidthToFontSizeConverter"
+                                              MinFontSize="8"
+                                              MaxFontSize="24"
+                                              Ratio="0.065"/>
+        <converters:HeightToFontSizeConverter x:Key="HeightToFontSizeConverter"
+                                              MinFontSize="6"
+                                              MaxFontSize="18"
+                                              Ratio="0.15"/>
+
+        <!-- 涨跌颜色 -->
+        <SolidColorBrush x:Key="UpBrush" Color="#DC143C"/>
+        <SolidColorBrush x:Key="DownBrush" Color="#2E8B57"/>
+    </Window.Resources>
+
+    <Window.Style>
+        <Style TargetType="Window">
+            <Setter Property="Cursor" Value="SizeAll"/>
+        </Style>
+    </Window.Style>
+
+    <!-- 主容器 - 使用 Border 实现背景和圆角 -->
+    <Border Background="#1A1A2E"
+            CornerRadius="8"
+            BorderBrush="#333355"
+            BorderThickness="1"
+            MouseLeftButtonDown="Border_MouseLeftButtonDown"
+            MouseLeftButtonUp="Border_MouseLeftButtonUp"
+            MouseMove="Border_MouseMove"
+            MouseRightButtonUp="Border_MouseRightButtonUp">
+
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="20" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 股票信息区域 -->
+            <StackPanel Grid.Row="0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Margin="10,5">
+
+                <!-- 股票名称和代码 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock
+                        Text="{Binding CurrentStock.Name, TargetNullValue='加载中...'}"
+                        FontSize="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Window},
+                                  Converter={StaticResource WidthToFontSizeConverter}}"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        HorizontalAlignment="Center"
+                        TextTrimming="CharacterEllipsis"
+                        Margin="0,0,10,0"/>
+                    <TextBlock
+                        Text="{Binding CurrentStock.Code, TargetNullValue=''}"
+                        FontSize="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Window},
+                                  Converter={StaticResource WidthToFontSizeConverter},
+                                  ConverterParameter=0.5}"
+                        Foreground="#8888AA"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- 当前价格 -->
+                <TextBlock
+                    Text="{Binding CurrentStock.CurrentPrice, StringFormat='¥{0:F2}', TargetNullValue='--'}"
+                    FontSize="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Window},
+                              Converter={StaticResource WidthToFontSizeConverter},
+                              ConverterParameter=1.2}"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource UpBrush}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentStock.IsUp}" Value="False">
+                                    <Setter Property="Foreground" Value="{StaticResource DownBrush}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <!-- 涨跌幅 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,0">
+                    <TextBlock
+                        Text="{Binding CurrentStock.ChangeAmount, StringFormat='{}{0:+0.00;-0.00;0.00}', TargetNullValue='--'}"
+                        FontSize="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Window},
+                                  Converter={StaticResource WidthToFontSizeConverter},
+                                  ConverterParameter=0.6}"
+                        Margin="0,0,10,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource UpBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentStock.IsUp}" Value="False">
+                                        <Setter Property="Foreground" Value="{StaticResource DownBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <TextBlock
+                        Text="{Binding CurrentStock.ChangePercent, StringFormat='{}{0:+0.00;-0.00;0.00}%', TargetNullValue='--'}"
+                        FontSize="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Window},
+                                  Converter={StaticResource WidthToFontSizeConverter},
+                                  ConverterParameter=0.6}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource UpBrush}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentStock.IsUp}" Value="False">
+                                        <Setter Property="Foreground" Value="{StaticResource DownBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- 状态栏 -->
+            <TextBlock Grid.Row="1"
+                       Text="{Binding StatusMessage}"
+                       FontSize="10"
+                       Foreground="#666688"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,0"/>
+        </Grid>
+    </Border>
+</Window>

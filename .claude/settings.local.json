@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.601398&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -s \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.600036&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -s --connect-timeout 10 \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.600519&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -v -s \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.600519&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -s --max-time 30 \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.600519&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -s \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.600519&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -s \"https://push2.eastmoney.com/api/qt/stock/get?secid=104.00700&fields=f43,f44,f45,f46,f57,f58,f169,f170\")",
+      "Bash(curl -s \"https://push2.eastmoney.com/api/qt/stock/get?secid=1.600519&fields=f43,f44,f45,f46,f47,f48,f49,f50,f51,f52,f57,f58,f169,f170,f191,f192\")"
+    ]
+  }
+}
